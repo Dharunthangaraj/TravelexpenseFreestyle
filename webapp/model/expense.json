@@ -1,0 +1,139 @@
+{
+  "expenses": [
+    {
+      "id": "EXP001",
+      "employee": "Dharun",
+      "category": "Flight",
+      "date": "2026-08-01",
+      "location": "Bangalore",
+      "amount": 5000,
+      "status": "Pending"
+    },
+    {
+      "id": "EXP002",
+      "employee": "Rahul",
+      "category": "Hotel",
+      "date": "2026-08-02",
+      "location": "Chennai",
+      "amount": 3200,
+      "status": "Approved"
+    },
+    {
+      "id": "EXP003",
+      "employee": "Priya",
+      "category": "Taxi",
+      "date": "2026-08-03",
+      "location": "Mumbai",
+      "amount": 850,
+      "status": "Rejected"
+    },
+    {
+      "id": "EXP004",
+      "employee": "Arun",
+      "category": "Food",
+      "date": "2026-08-04",
+      "location": "Hyderabad",
+      "amount": 1200,
+      "status": "Pending"
+    },
+    {
+      "id": "EXP005",
+      "employee": "Sneha",
+      "category": "Flight",
+      "date": "2026-08-05",
+      "location": "Delhi",
+      "amount": 7800,
+      "status": "Approved"
+    },
+    {
+      "id": "EXP006",
+      "employee": "Karthik",
+      "category": "Hotel",
+      "date": "2026-08-06",
+      "location": "Pune",
+      "amount": 4500,
+      "status": "Pending"
+    },
+    {
+      "id": "EXP007",
+      "employee": "Anitha",
+      "category": "Taxi",
+      "date": "2026-08-07",
+      "location": "Kolkata",
+      "amount": 650,
+      "status": "Approved"
+    },
+    {
+      "id": "EXP008",
+      "employee": "Vijay",
+      "category": "Food",
+      "date": "2026-08-08",
+      "location": "Ahmedabad",
+      "amount": 950,
+      "status": "Rejected"
+    },
+    {
+      "id": "EXP009",
+      "employee": "Meena",
+      "category": "Flight",
+      "date": "2026-08-09",
+      "location": "Jaipur",
+      "amount": 9100,
+      "status": "Pending"
+    },
+    {
+      "id": "EXP010",
+      "employee": "Suresh",
+      "category": "Hotel",
+      "date": "2026-08-10",
+      "location": "Kochi",
+      "amount": 3800,
+      "status": "Approved"
+    },
+    {
+      "id": "EXP011",
+      "employee": "Kiran",
+      "category": "Taxi",
+      "date": "2026-08-11",
+      "location": "Visakhapatnam",
+      "amount": 720,
+      "status": "Pending"
+    },
+    {
+      "id": "EXP012",
+      "employee": "Deepa",
+      "category": "Food",
+      "date": "2026-08-12",
+      "location": "Coimbatore",
+      "amount": 1450,
+      "status": "Approved"
+    },
+    {
+      "id": "EXP013",
+      "employee": "Ramesh",
+      "category": "Flight",
+      "date": "2026-08-13",
+      "location": "Mysore",
+      "amount": 6700,
+      "status": "Rejected"
+    },
+    {
+      "id": "EXP014",
+      "employee": "Lakshmi",
+      "category": "Hotel",
+      "date": "2026-08-14",
+      "location": "Madurai",
+      "amount": 5200,
+      "status": "Pending"
+    },
+    {
+      "id": "EXP015",
+      "employee": "Manoj",
+      "category": "Food",
+      "date": "2026-08-15",
+      "location": "Nagpur",
+      "amount": 1100,
+      "status": "Approved"
+    }
+  ]
+}

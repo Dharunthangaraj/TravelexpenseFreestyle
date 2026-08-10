@@ -1,0 +1,84 @@
+.sapMPage {
+    background: #f5f7fa;
+}
+
+.sapMBar {
+    background: linear-gradient(
+        90deg,
+        #003366,
+        #0070f2
+    ) !important;
+}
+
+.sapMTitle {
+    color: white !important;
+}
+
+.contentPanel {
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 20px;
+
+    margin-bottom: 15px;
+
+    box-shadow:
+        0 8px 25px rgba(
+            0,
+            0,
+            0,
+            0.15
+        );
+
+}
+
+.sapMBtn {
+
+    border-radius: 10px;
+
+}
+
+.sapMBtnEmphasized {
+
+    background: #0070f2 !important;
+
+}
+
+.sapMGT {
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 12px rgba(
+            0,
+            0,
+            0,
+            0.20
+        );
+}
+
+.totalTile {
+    border-left: 6px solid #0070F2;
+}
+
+.pendingTile {
+    border-left: 6px solid #E9730C;
+}
+
+.approvedTile {
+    border-left: 6px solid #107E3E;
+}
+
+.rejectedTile {
+    border-left: 6px solid #BB0000;
+}
+
+.sapMListTblRow:nth-child(even) {
+    background: #f8fafc;
+}
+
+.sapMListTblRow:hover {
+    background: #e6f0ff;
+}

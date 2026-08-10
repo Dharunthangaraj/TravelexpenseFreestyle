@@ -1,0 +1,163 @@
+<mvc:View
+    controllerName="expense.controller.TravelExpense"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page title="Travel Expense Management">
+
+        <content>
+
+            <MessageStrip
+                text="Welcome to Travel Expense Management Portal"
+                type="Success"
+                showIcon="true" />
+
+            <Panel
+                headerText="✈ New Expense"
+                class="contentPanel">
+
+                <VBox class="sapUiMediumMargin">
+
+                    <Input
+                        id="empName"
+                        placeholder="Employee Name" />
+
+                    <Select id="category">
+
+                        <items>
+                            <core:Item key="Flight" text="✈ Flight"/>
+                            <core:Item key="Hotel" text="🏨 Hotel"/>
+                            <core:Item key="Food" text="🍔 Food"/>
+                            <core:Item key="Taxi" text="🚕 Taxi"/>
+                        </items>
+
+                    </Select>
+
+                    <DatePicker
+                        id="expenseDate"
+                        width="100%"
+                        placeholder="Travel Date"/>
+
+                    <Input
+                        id="location"
+                        placeholder="Travel Location"/>
+
+                    <Input
+                        id="amount"
+                        type="Number"
+                        placeholder="Amount"/>
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        class="sapUiSmallMarginTop">
+
+                        <Button
+                            text="Submit Expense"
+                            type="Emphasized"
+                            press="onSubmit"/>
+
+                        <Button
+                            text="Manager Approval"
+                            press="onGoToApproval"/>
+
+                        <Button
+                            text="Analytics"
+                            press="onGoToAnalytics"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </Panel>
+
+            <SearchField
+                id="searchExpense"
+                width="100%"
+                placeholder="Search Employee"
+                liveChange="onSearch"
+                class="sapUiMediumMarginTop"/>
+
+            <Table
+                id="expenseTable"
+                growing="true"
+                growingScrollToLoad="true"
+                items="{expense>/expenses}">
+
+                <columns>
+
+                    <Column>
+                        <Text text="Avatar"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Employee"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Category"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Date"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Location"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Amount"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Status"/>
+                    </Column>
+
+                </columns>
+
+                <items>
+
+                    <ColumnListItem>
+
+                        <cells>
+
+                            <Avatar
+                                initials="{= ${expense>employee}.substring(0,2).toUpperCase()}"
+                                displaySize="XS"/>
+                                
+                            <Text text="{expense>employee}"/>
+
+                            <Text text="{expense>category}"/>
+
+                            <Text text="{expense>date}"/>
+
+                            <Text text="{expense>location}"/>
+
+                            <ObjectNumber
+                                number="{expense>amount}"
+                                unit="₹"/>
+
+                            <ObjectStatus
+                                text="{expense>status}"
+                                state="{=
+                                    ${expense>status} === 'Approved'
+                                    ? 'Success'
+                                    : ${expense>status} === 'Rejected'
+                                    ? 'Error'
+                                    : 'Warning'
+                                }"/>
+
+                        </cells>
+
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

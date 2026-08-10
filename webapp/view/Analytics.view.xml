@@ -1,0 +1,245 @@
+<mvc:View
+    controllerName="expense.controller.Analytics"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
+
+    <Page title="Expense Analytics">
+
+        <content>
+
+            <MessageStrip
+                text="Travel Expense Dashboard"
+                type="Success"
+                showIcon="true" />
+
+            <ObjectHeader
+                title="Travel Expense Dashboard"
+                number="15"
+                numberUnit="Employees"
+                class="sapUiMediumMarginBottom"/>    
+
+            <HBox
+                justifyContent="SpaceAround"
+                class="sapUiMediumMargin">
+
+                <GenericTile
+                    class="totalTile"
+                    header="Total Expenses">
+
+                    <tileContent>
+                        <TileContent>
+                            <NumericContent value="15" />
+                        </TileContent>
+                    </tileContent>
+
+                </GenericTile>
+
+                <GenericTile
+                    class="pendingTile"
+                    header="Pending">
+
+                    <tileContent>
+                        <TileContent>
+                            <NumericContent value="5" />
+                        </TileContent>
+                    </tileContent>
+
+                </GenericTile>
+
+                <GenericTile
+                    class="approvedTile"
+                    header="Approved">
+
+                    <tileContent>
+                        <TileContent>
+                            <NumericContent value="7" />
+                        </TileContent>
+                    </tileContent>
+
+                </GenericTile>
+
+                <GenericTile
+                    class="rejectedTile"
+                    header="Rejected">
+
+                    <tileContent>
+                        <TileContent>
+                            <NumericContent value="3" />
+                        </TileContent>
+                    </tileContent>
+
+                </GenericTile>
+
+            </HBox>
+
+            <Panel
+                headerText="Expense Summary"
+                class="contentPanel">
+
+                <List>
+
+                    <StandardListItem
+                        title="Highest Expense"
+                        info="₹ 9,100" />
+
+                    <StandardListItem
+                        title="Top Category"
+                        info="Flight" />
+
+                    <StandardListItem
+                        title="Total Employees"
+                        info="15" />
+
+                </List>
+
+            </Panel>
+
+            <Panel
+                headerText="Expense Summary"
+                class="contentPanel">
+
+                <List>
+
+                    <StandardListItem
+                        title="Total Expenses"
+                        info="₹ 52,220"/>
+
+                    <StandardListItem
+                        title="Approved Requests"
+                        info="7"/>
+
+                    <StandardListItem
+                        title="Pending Requests"
+                        info="5"/>
+
+                    <StandardListItem
+                        title="Rejected Requests"
+                        info="3"/>
+
+                </List>
+
+            </Panel>
+
+            <Panel
+                headerText="Top Location"
+                class="contentPanel">
+
+                <ObjectHeader
+                    title="Most Visited Location"
+                    number="Bangalore"/>
+
+            </Panel>
+
+            <Panel
+                headerText="Top Spender"
+                class="contentPanel">
+
+                <ObjectHeader
+                    title="Meena"
+                    number="9100"
+                    numberUnit="₹"/>
+
+            </Panel>
+
+            <Panel
+                headerText="Expense Trend"
+                class="contentPanel">
+
+                <List>
+
+                    <StandardListItem
+                        title="Week 1"
+                        info="₹ 12,000"/>
+
+                    <StandardListItem
+                        title="Week 2"
+                        info="₹ 18,000"/>
+
+                    <StandardListItem
+                        title="Week 3"
+                        info="₹ 14,000"/>
+
+                    <StandardListItem
+                        title="Week 4"
+                        info="₹ 8,000"/>
+
+                </List>
+
+            </Panel>
+
+            <Panel
+                headerText="Expense By Category"
+                class="contentPanel">
+
+                <viz:VizFrame
+                    id="pieChart"
+                    vizType="pie"
+                    width="100%"
+                    height="400px">
+
+                    <viz:dataset>
+
+                        <viz.data:FlattenedDataset
+                            data="{chart>/CategoryData}">
+
+                            <viz.data:dimensions>
+
+                                <viz.data:DimensionDefinition
+                                    name="Category"
+                                    value="{chart>Category}" />
+
+                            </viz.data:dimensions>
+
+                            <viz.data:measures>
+
+                                <viz.data:MeasureDefinition
+                                    name="Amount"
+                                    value="{chart>Amount}" />
+
+                            </viz.data:measures>
+
+                        </viz.data:FlattenedDataset>
+
+                    </viz:dataset>
+
+                    <viz:feeds>
+
+                        <viz.feeds:FeedItem
+                            uid="size"
+                            type="Measure"
+                            values="Amount" />
+
+                        <viz.feeds:FeedItem
+                            uid="color"
+                            type="Dimension"
+                            values="Category" />
+
+                    </viz:feeds>
+
+                </viz:VizFrame>
+
+            </Panel>
+
+            <List
+                headerText="Recent Expenses"
+                items="{expense>/expenses}">
+
+                <items>
+
+                    <StandardListItem
+                        title="{expense>employee}"
+                        description="{expense>category}"
+                        info="{expense>status}" />
+
+                </items>
+
+            </List>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

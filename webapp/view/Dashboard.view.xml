@@ -1,0 +1,59 @@
+<mvc:View
+    controllerName="expense.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+<Page title="Travel Expense Dashboard">
+
+<content>
+
+<HBox
+    justifyContent="SpaceAround"
+    class="sapUiMediumMargin">
+
+    <GenericTile header="Total Expenses">
+        <TileContent>
+            <NumericContent value="50570"/>
+        </TileContent>
+    </GenericTile>
+
+    <GenericTile header="Pending">
+        <TileContent>
+            <NumericContent value="5"/>
+        </TileContent>
+    </GenericTile>
+
+    <GenericTile header="Approved">
+        <TileContent>
+            <NumericContent value="7"/>
+        </TileContent>
+    </GenericTile>
+
+    <GenericTile header="Rejected">
+        <TileContent>
+            <NumericContent value="3"/>
+        </TileContent>
+    </GenericTile>
+
+</HBox>
+
+<List
+    headerText="Recent Expenses"
+    items="{expense>/expenses}">
+
+    <items>
+
+        <StandardListItem
+            title="{expense>employee}"
+            description="{expense>category}"
+            info="{expense>status}" />
+
+    </items>
+
+</List>
+
+</content>
+
+</Page>
+
+</mvc:View>
